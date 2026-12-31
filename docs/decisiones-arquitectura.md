@@ -39,6 +39,12 @@ Entorno: SQLite 3.55.0 mediante Python, x86-64 con 9 CPU lógicas, tablas sinté
 - Se evaluó `modernc.org/sqlite` como candidato. El controlador fijado en [go.mod](../go.mod) es `ncruces/go-sqlite3`. El esquema, límites de adquisición, política de conflictos, retención y copia vigentes se describen en el README y en el código; los valores provisionales de fase 03 no los reemplazan.
 - El diseño condicionaba cualquier acumulación de lluvia a la verificación de la semántica de los intervalos. La implementación mantiene la fecha original de IDEAM sin inventar instante UTC ni publicar la suma horaria, tal como documenta el README. Los ensayos sintéticos de acumulación no verificaron la semántica de la fuente real.
 
+### Primera implementación y continuidad de las pruebas
+
+En la fase 04 (28 de diciembre de 2026) se decidió priorizar el backend y utilizar una interfaz básica como consumidor de la API y banco de pruebas de extremo a extremo, antes de desarrollar la experiencia pública definitiva. La interfaz revisada en esa fase mostraba explícitamente una reproducción histórica con reloj fijo del día 28: demostraba consumo y visualización, pero no acreditaba adquisición en vivo ni actualización continua. Por ello se separó la validación técnica del backend de la evolución posterior de la interfaz. Esta decisión de alcance es histórica, no una restricción al diseño actual.
+
+La transición de la primera implementación en Node 0.1 al monolito en Go conserva una referencia concreta: [la base SQLite comprimida](../testdata/node-v01.db.gz) y [las respuestas JSON comprimidas](../testdata/node-v01.json.gz), capturadas exclusivamente en REPLAY, no a partir de datos en vivo del usuario. En [`TestNodeParity`](../store_test.go) se contrastan las respuestas de la API de Go tanto desde una reproducción reconstruida como desde una copia de la base de referencia Node; el [informe de fase 06](Informe-06.md) registra 37 respuestas comparadas con cada una de las dos bases. Esta evidencia permite preservar el comportamiento del contrato al cambiar de implementación, pero no sustituye la prueba de adquisición LIVE, la cual exige un diagnóstico independiente. No es necesario recuperar el código Node como dependencia de producción.
+
 ## 4. Criterios para reconsiderar las decisiones
 
 Son criterios históricos de reevaluación, no tareas pendientes ni requisitos nuevos:
