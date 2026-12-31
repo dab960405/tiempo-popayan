@@ -130,6 +130,8 @@ Se conserva el monolito con una goroutine por proveedor. Las descargas ocurren f
 
 El [registro de decisiones de arquitectura y dimensionamiento preliminar](docs/decisiones-arquitectura.md) conserva las alternativas evaluadas, el ensayo sintético de SQLite y los criterios históricos de reevaluación.
 
+El [informe histórico de validación técnica del núcleo Go (fase 05)](docs/Informe-05.md) documenta la adquisición real, la recuperación ante fallos, la corrección del diagnóstico y la carga HTTP medida antes de integrar el radar.
+
 Para conocer los resultados y límites del ensayo previo a la implementación, consulta la [investigación exploratoria de fuentes y el piloto de ingesta del 28 de diciembre de 2026](docs/Investigacion-fuentes-piloto-2026-12-28.md). Es evidencia histórica, no una descripción de las fuentes activas del producto.
 
 ## Datos y límites
