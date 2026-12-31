@@ -1,0 +1,354 @@
+[
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T18:01:42.047Z",
+    "obsTime": 1798480800,
+    "reportTime": "2026-12-28T18:00:00.000Z",
+    "temp": 26,
+    "dewp": 19,
+    "wdir": "VRB",
+    "wspd": 5,
+    "visib": 5.59,
+    "altim": 1017,
+    "qcField": 0,
+    "wxString": "VCSH",
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281800Z VRB05KT 9000 VCSH FEW010CB BKN020 26/19 Q1017 RMK CB VCSH/NE",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "FEW",
+        "base": 1000
+      },
+      {
+        "cover": "BKN",
+        "base": 2000
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T17:01:35.492Z",
+    "obsTime": 1798477200,
+    "reportTime": "2026-12-28T17:00:00.000Z",
+    "temp": 24,
+    "dewp": 19,
+    "wdir": 270,
+    "wspd": 6,
+    "visib": "6+",
+    "altim": 1018,
+    "qcField": 0,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281700Z 27006KT 220V310 9999 BKN025 24/19 Q1018",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "BKN",
+        "base": 2500
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T16:02:33.763Z",
+    "obsTime": 1798473600,
+    "reportTime": "2026-12-28T16:00:00.000Z",
+    "temp": 24,
+    "dewp": 19,
+    "wdir": 290,
+    "wspd": 5,
+    "visib": "6+",
+    "altim": 1019,
+    "qcField": 0,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281600Z 29005KT 250V350 9999 BKN025 24/19 Q1019",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "BKN",
+        "base": 2500
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T15:01:29.060Z",
+    "obsTime": 1798470000,
+    "reportTime": "2026-12-28T15:00:00.000Z",
+    "temp": 22,
+    "dewp": 19,
+    "wdir": 260,
+    "wspd": 4,
+    "visib": "6+",
+    "altim": 1020,
+    "qcField": 0,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281500Z 26004KT 220V300 9999 SCT010 BKN020 22/19 Q1020",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "SCT",
+        "base": 1000
+      },
+      {
+        "cover": "BKN",
+        "base": 2000
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T14:02:28.434Z",
+    "obsTime": 1798466400,
+    "reportTime": "2026-12-28T14:00:00.000Z",
+    "temp": 21,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 1,
+    "visib": 4.97,
+    "altim": 1020,
+    "qcField": 0,
+    "wxString": "VCFG",
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281400Z VRB01KT 8000 VCFG BKN015 21/18 Q1020",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "BKN",
+        "base": 1500
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T13:02:04.004Z",
+    "obsTime": 1798462800,
+    "reportTime": "2026-12-28T13:00:00.000Z",
+    "temp": 20,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 1,
+    "visib": 4.97,
+    "altim": 1019,
+    "qcField": 0,
+    "wxString": "VCFG",
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281300Z VRB01KT 8000 VCFG SCT010 SCT030 20/18 Q1019 RMK VCFG/W/SW",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "SCT",
+    "clouds": [
+      {
+        "cover": "SCT",
+        "base": 1000
+      },
+      {
+        "cover": "SCT",
+        "base": 3000
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T12:01:36.219Z",
+    "obsTime": 1798459200,
+    "reportTime": "2026-12-28T12:00:00.000Z",
+    "temp": 19,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 1,
+    "visib": "6+",
+    "altim": 1018,
+    "qcField": 0,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281200Z VRB01KT 9999 SCT010 BKN030 19/18 Q1018",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "SCT",
+        "base": 1000
+      },
+      {
+        "cover": "BKN",
+        "base": 3000
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T11:01:58.823Z",
+    "obsTime": 1798455600,
+    "reportTime": "2026-12-28T11:00:00.000Z",
+    "temp": 19,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 1,
+    "visib": 4.97,
+    "altim": 1018,
+    "qcField": 0,
+    "wxString": "VCFG",
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281100Z VRB01KT 8000 VCFG SCT012 BKN030 19/18 Q1018",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "BKN",
+    "clouds": [
+      {
+        "cover": "SCT",
+        "base": 1200
+      },
+      {
+        "cover": "BKN",
+        "base": 3000
+      }
+    ],
+    "fltCat": "MVFR"
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T10:02:48.738Z",
+    "obsTime": 1798452000,
+    "reportTime": "2026-12-28T10:00:00.000Z",
+    "temp": 19,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 1,
+    "altim": 1017,
+    "qcField": 2,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 281000Z AUTO VRB01KT //// OVC013/// 19/18 Q1017",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "OVC",
+    "clouds": [
+      {
+        "cover": "OVC",
+        "base": 1300
+      }
+    ]
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T09:01:30.491Z",
+    "obsTime": 1798448400,
+    "reportTime": "2026-12-28T09:00:00.000Z",
+    "temp": 19,
+    "dewp": 18,
+    "wdir": 190,
+    "wspd": 3,
+    "altim": 1017,
+    "qcField": 2,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 280900Z AUTO 19003KT 140V220 //// OVC008/// 19/18 Q1017",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "OVC",
+    "clouds": [
+      {
+        "cover": "OVC",
+        "base": 800
+      }
+    ]
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T08:03:38.471Z",
+    "obsTime": 1798444800,
+    "reportTime": "2026-12-28T08:00:00.000Z",
+    "temp": 19,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 2,
+    "altim": 1017,
+    "qcField": 2,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 280800Z AUTO VRB02KT //// BKN011/// OVC015/// 19/18 Q1017",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "OVC",
+    "clouds": [
+      {
+        "cover": "BKN",
+        "base": 1100
+      },
+      {
+        "cover": "OVC",
+        "base": 1500
+      }
+    ]
+  },
+  {
+    "icaoId": "SKPP",
+    "receiptTime": "2026-12-28T07:02:35.322Z",
+    "obsTime": 1798441200,
+    "reportTime": "2026-12-28T07:00:00.000Z",
+    "temp": 19,
+    "dewp": 18,
+    "wdir": "VRB",
+    "wspd": 2,
+    "altim": 1018,
+    "qcField": 2,
+    "metarType": "METAR",
+    "rawOb": "METAR SKPP 280700Z AUTO VRB02KT //// FEW011/// BKN015/// OVC018/// 19/18 Q1018",
+    "lat": 2.453,
+    "lon": -76.609,
+    "elev": 1726,
+    "name": "Popayan/Guillermo, CA, CO",
+    "cover": "OVC",
+    "clouds": [
+      {
+        "cover": "FEW",
+        "base": 1100
+      },
+      {
+        "cover": "BKN",
+        "base": 1500
+      },
+      {
+        "cover": "OVC",
+        "base": 1800
+      }
+    ]
+  }
+]

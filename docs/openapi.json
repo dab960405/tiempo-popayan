@@ -1,0 +1,1240 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tiempo Popayán",
+    "version": "0.3.4",
+    "description": "API de lectura. Fechas UTC salvo rawTime. El archivo de estaciones y modelo del 28 de diciembre de 2026 y el de radar del 29 son independientes. Las muestras de IDEAM conservan sus marcas sin zona confirmada."
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Proceso y almacenamiento",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "LIVE",
+                        "REPLAY"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "mode"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview": {
+      "get": {
+        "summary": "Resumen de puntos, modelo y sincronizaciones",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "LIVE",
+                        "REPLAY"
+                      ]
+                    },
+                    "asOf": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "stations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Station"
+                      }
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Source"
+                      }
+                    },
+                    "forecast": {
+                      "$ref": "#/components/schemas/Forecast"
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "asOf",
+                    "stations",
+                    "sources",
+                    "forecast"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations": {
+      "get": {
+        "summary": "Catálogo con lecturas",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "LIVE",
+                        "REPLAY"
+                      ]
+                    },
+                    "asOf": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "stations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Station"
+                      }
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "asOf",
+                    "stations"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations/{id}": {
+      "get": {
+        "summary": "Detalle por código original",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "LIVE",
+                        "REPLAY"
+                      ]
+                    },
+                    "asOf": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "station": {
+                      "$ref": "#/components/schemas/Station"
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "asOf",
+                    "station"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stations/{id}/observations": {
+      "get": {
+        "summary": "Serie descendente por observación o primera recepción, hasta 2000 filas",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sensorId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "hours",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                24,
+                48,
+                168
+              ],
+              "default": 24
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Series"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecast": {
+      "get": {
+        "summary": "Horas futuras del último lote válido",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "LIVE",
+                        "REPLAY"
+                      ]
+                    },
+                    "asOf": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "forecast": {
+                      "$ref": "#/components/schemas/Forecast"
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "asOf",
+                    "forecast"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sources": {
+      "get": {
+        "summary": "Disponibilidad y atribuciones",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta local",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "LIVE",
+                        "REPLAY"
+                      ]
+                    },
+                    "asOf": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Source"
+                      }
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "asOf",
+                    "sources"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 parámetros, 404 recurso, 405 método, 500 error o 503 almacenamiento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radar": {
+      "get": {
+        "summary": "Secuencias experimentales por producto y estado de actualización",
+        "description": "checkedAt es el reloj del servidor. El tiempo observado procede del título HLC. Las horas de recepción del archivo usan Date HTTP. bounds usa pares latitud y longitud, suroeste y noreste. Una causa indica degradación o carga incluso si hay imágenes.",
+        "responses": {
+          "200": {
+            "description": "Estado independiente del núcleo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Radar"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Solicitud o recurso inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/radar/{product}/{resource}": {
+      "get": {
+        "summary": "GIF original o PNG derivado identificado por SHA-256",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "product",
+            "required": true,
+            "schema": {
+              "enum": [
+                "munchique",
+                "composite"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}\\.(gif|png)$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usar el enlace del manifiesto vigente",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/gif": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Sin cambios"
+          },
+          "default": {
+            "description": "Solicitud o recurso inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "Reading": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "observedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "rawTime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "receivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lastSeen": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "providerReceivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "qc": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NO_DATA",
+              "FRESH",
+              "STALE",
+              "UNVERIFIED_TIME",
+              "CONFLICT"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "observedAt",
+          "rawTime",
+          "receivedAt",
+          "lastSeen",
+          "providerReceivedAt",
+          "qc",
+          "status"
+        ]
+      },
+      "Sensor": {
+        "type": "object",
+        "properties": {
+          "sensorId": {
+            "type": "string"
+          },
+          "variable": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "periodMinutes": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "latest": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Reading"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Reading"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sensorId",
+          "variable",
+          "unit",
+          "periodMinutes",
+          "latest",
+          "sample"
+        ]
+      },
+      "Station": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "sensors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "latitude",
+          "longitude",
+          "sourceId",
+          "sensors"
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "intervalMinutes": {
+            "type": "integer"
+          },
+          "freshMinutes": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "NOT_CHECKED",
+              "DEGRADED",
+              "NO_DATA",
+              "ERROR"
+            ]
+          },
+          "cause": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "attemptAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lastSuccess": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lastData": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "nextAttempt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "finishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "durationMs": {
+            "type": "integer"
+          },
+          "accepted": {
+            "type": "integer"
+          },
+          "added": {
+            "type": "integer"
+          },
+          "repeats": {
+            "type": "integer"
+          },
+          "conflicts": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "url",
+          "note",
+          "intervalMinutes",
+          "freshMinutes",
+          "status",
+          "cause",
+          "attemptAt",
+          "lastSuccess",
+          "lastData",
+          "nextAttempt"
+        ]
+      },
+      "Hour": {
+        "type": "object",
+        "properties": {
+          "rawTime": {
+            "type": "string"
+          },
+          "validAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "temperature": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "precipitation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "probability": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "rawTime",
+          "validAt",
+          "temperature",
+          "precipitation",
+          "probability"
+        ]
+      },
+      "Forecast": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "requested": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "latitude",
+              "longitude"
+            ]
+          },
+          "grid": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number"
+                  },
+                  "longitude": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "STALE",
+              "FRESH",
+              "EXPIRED",
+              "NO_DATA",
+              "UNVERIFIED_TIME"
+            ]
+          },
+          "issuedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "receivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "hours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Hour"
+            }
+          },
+          "periodMinutes": {
+            "type": "integer"
+          },
+          "periodRelation": {
+            "type": "string",
+            "enum": [
+              "PRECEDING"
+            ]
+          },
+          "units": {
+            "type": "object",
+            "properties": {
+              "temperature": {
+                "type": "string"
+              },
+              "precipitation": {
+                "type": "string"
+              },
+              "probability": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "temperature",
+              "precipitation",
+              "probability"
+            ]
+          }
+        },
+        "required": [
+          "sourceId",
+          "requested",
+          "grid",
+          "status",
+          "issuedAt",
+          "receivedAt",
+          "hours"
+        ]
+      },
+      "Series": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "LIVE",
+              "REPLAY"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sensorId": {
+            "type": "string"
+          },
+          "variable": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "periodMinutes": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "stationId": {
+            "type": "string"
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "integer"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "FIRST_SEEN",
+              "OBSERVED_AT"
+            ]
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "readings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reading"
+            }
+          }
+        },
+        "required": [
+          "mode",
+          "asOf",
+          "sensorId",
+          "variable",
+          "unit",
+          "periodMinutes",
+          "stationId",
+          "sourceId",
+          "hours",
+          "basis",
+          "truncated",
+          "readings"
+        ]
+      },
+      "RadarFrame": {
+        "type": "object",
+        "properties": {
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rawTime": {
+            "type": "string"
+          },
+          "firstReceivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string"
+          },
+          "pixels": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "symbols": {
+            "type": "object",
+            "required": [
+              "size",
+              "city",
+              "antenna"
+            ],
+            "properties": {
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "city": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "antenna": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 6,
+                "maxItems": 6
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "observedAt",
+          "rawTime",
+          "firstReceivedAt",
+          "url",
+          "pixels",
+          "symbols"
+        ]
+      },
+      "RadarSequence": {
+        "type": "object",
+        "properties": {
+          "frames": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RadarFrame"
+            },
+            "minItems": 1,
+            "maxItems": 24
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "processedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "original": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "frames",
+          "receivedAt",
+          "processedAt",
+          "sha256",
+          "original"
+        ]
+      },
+      "RadarProduct": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RadarSequence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "FRESH",
+              "STALE",
+              "NO_DATA",
+              "ARCHIVE"
+            ]
+          },
+          "bounds": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "source": {
+            "type": "string"
+          },
+          "attemptAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "cause": {
+            "type": "string"
+          },
+          "intervalMinutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "nextAttempt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "failures": {
+            "type": "integer"
+          },
+          "transfer": {
+            "type": "object",
+            "required": [
+              "httpStatus",
+              "mediaType",
+              "expectedBytes",
+              "receivedBytes"
+            ],
+            "properties": {
+              "httpStatus": {
+                "type": "integer"
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "expectedBytes": {
+                "type": "integer"
+              },
+              "receivedBytes": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "sequence",
+          "status",
+          "bounds",
+          "source",
+          "attemptAt",
+          "cause",
+          "intervalMinutes",
+          "nextAttempt",
+          "failures",
+          "transfer"
+        ]
+      },
+      "Radar": {
+        "type": "object",
+        "properties": {
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "mode": {
+            "enum": [
+              "REPLAY",
+              "LIVE"
+            ]
+          },
+          "experimental": {
+            "const": true
+          },
+          "products": {
+            "type": "object",
+            "properties": {
+              "munchique": {
+                "$ref": "#/components/schemas/RadarProduct"
+              },
+              "composite": {
+                "$ref": "#/components/schemas/RadarProduct"
+              }
+            },
+            "required": [
+              "munchique",
+              "composite"
+            ]
+          },
+          "preferred": {
+            "type": "string",
+            "enum": [
+              "",
+              "munchique",
+              "composite"
+            ]
+          }
+        },
+        "required": [
+          "checkedAt",
+          "mode",
+          "experimental",
+          "products",
+          "preferred"
+        ]
+      }
+    }
+  }
+}

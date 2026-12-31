@@ -1,0 +1,14 @@
+{
+  "ideam": {
+    "receivedAt": "2026-12-28T18:44:38.195Z",
+    "url": "https://www.datos.gov.co/resource/57sv-p2fu.json?%24where=municipio+%3D+%27Popay%C3%A1n%27&%24order=fechaobservacion+DESC&%24limit=2000"
+  },
+  "metar": {
+    "receivedAt": "2026-12-28T18:44:38.120Z",
+    "url": "https://aviationweather.gov/api/data/metar?ids=SKPP&format=json&hours=12"
+  },
+  "forecast": {
+    "receivedAt": "2026-12-28T18:44:37.216Z",
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=2.45&longitude=-76.61&current=temperature_2m%2Crelative_humidity_2m%2Cprecipitation&hourly=temperature_2m%2Cprecipitation_probability%2Cprecipitation&forecast_days=2&timezone=America%2FBogota"
+  }
+}

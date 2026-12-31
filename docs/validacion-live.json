@@ -1,0 +1,102 @@
+{
+  "core": {
+    "forecast": {
+      "accepted": 48,
+      "added": 0,
+      "attemptAt": "2026-12-30T00:31:20.682Z",
+      "cause": null,
+      "conflicts": 0,
+      "durationMs": 3414,
+      "finishedAt": "2026-12-30T00:31:24.096Z",
+      "lastData": "2026-12-30T00:31:24.096Z",
+      "lastSuccess": "2026-12-30T00:31:24.096Z",
+      "nextAttempt": "2026-12-30T01:31:24.096Z",
+      "rejected": 0,
+      "repeats": 0,
+      "status": "OK",
+      "truncated": false
+    },
+    "metar": {
+      "accepted": 52,
+      "added": 52,
+      "attemptAt": "2026-12-30T00:31:20.682Z",
+      "cause": null,
+      "conflicts": 0,
+      "durationMs": 3733,
+      "finishedAt": "2026-12-30T00:31:24.415Z",
+      "lastData": "2026-12-30T00:31:24.415Z",
+      "lastSuccess": "2026-12-30T00:31:24.415Z",
+      "nextAttempt": "2026-12-30T00:46:24.415Z",
+      "rejected": 0,
+      "repeats": 0,
+      "status": "OK",
+      "truncated": false
+    },
+    "ideam": {
+      "accepted": 591,
+      "added": 591,
+      "attemptAt": "2026-12-30T00:31:20.682Z",
+      "cause": null,
+      "conflicts": 0,
+      "durationMs": 4019,
+      "finishedAt": "2026-12-30T00:31:24.701Z",
+      "lastData": "2026-12-30T00:31:24.701Z",
+      "lastSuccess": "2026-12-30T00:31:24.701Z",
+      "nextAttempt": "2026-12-30T01:01:24.701Z",
+      "rejected": 0,
+      "repeats": 0,
+      "status": "OK",
+      "truncated": false
+    }
+  },
+  "radar": {
+    "composite": {
+      "receivedAt": "2026-12-30T00:31:25.6666408Z",
+      "processedAt": "2026-12-30T00:31:27.8820017Z",
+      "sha256": "07aaf8d5793ffe6af437fa678e873bdb9de82ed3154c74a66581e8a2e5c7972e",
+      "titles": [
+        "2026/12/29 18:00 HLC",
+        "2026/12/29 18:05 HLC",
+        "2026/12/29 18:10 HLC",
+        "2026/12/29 18:15 HLC",
+        "2026/12/29 18:20 HLC",
+        "2026/12/29 18:25 HLC",
+        "2026/12/29 18:30 HLC",
+        "2026/12/29 18:35 HLC",
+        "2026/12/29 18:40 HLC",
+        "2026/12/29 18:45 HLC",
+        "2026/12/29 18:50 HLC",
+        "2026/12/29 18:55 HLC",
+        "2026/12/29 19:00 HLC",
+        "2026/12/29 19:05 HLC",
+        "2026/12/29 19:10 HLC",
+        "2026/12/29 19:15 HLC"
+      ]
+    },
+    "munchique": {
+      "receivedAt": "2026-12-30T00:31:24.6914327Z",
+      "processedAt": "2026-12-30T00:31:25.2499475Z",
+      "sha256": "e872c173fbb34557ae3683b473dca9f001aa11c934ebb9cc2fd3ff077051677d",
+      "titles": [
+        "2026/12/29 18:01 HLC",
+        "2026/12/29 18:06 HLC",
+        "2026/12/29 18:11 HLC",
+        "2026/12/29 18:16 HLC",
+        "2026/12/29 18:21 HLC",
+        "2026/12/29 18:26 HLC",
+        "2026/12/29 18:31 HLC",
+        "2026/12/29 18:36 HLC",
+        "2026/12/29 18:41 HLC",
+        "2026/12/29 18:46 HLC",
+        "2026/12/29 18:51 HLC",
+        "2026/12/29 18:56 HLC",
+        "2026/12/29 19:01 HLC",
+        "2026/12/29 19:06 HLC",
+        "2026/12/29 19:11 HLC",
+        "2026/12/29 19:16 HLC",
+        "2026/12/29 19:21 HLC",
+        "2026/12/29 19:26 HLC"
+      ]
+    }
+  }
+}

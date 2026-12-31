@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07665e">
+<title>Tiempo Popayán · Radar y estaciones</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/vendor/leaflet.js"></script>
+<script defer src="/app.js"></script>
+<script defer src="/estimate.js"></script>
+<script defer src="/radar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+ <a class="brand" href="#mapa"><img src="/logo.svg" width="38" height="38" alt=""><span>Tiempo <strong>Popayán</strong></span></a>
+ <nav aria-label="Navegación principal">
+ <a href="#mapa"><i data-icon="map"></i>Mapa</a>
+ <a href="#pronostico"><i data-icon="cloud"></i>Pronóstico</a>
+ <a href="#estaciones"><i data-icon="pin"></i>Estaciones</a>
+ <a href="#fuentes"><i data-icon="layers"></i>Fuentes</a>
+ </nav>
+ <div class="tools"><div class="connection" role="status"><span id="mode">Conectando</span><small class="coreDate"></small></div><button id="refresh" aria-label="Actualizar datos" title="Actualizar datos"><i data-icon="refresh"></i></button></div>
+</header>
+<main id="main" tabindex="-1">
+ <div id="notice" role="status"></div>
+ <section id="dashboard" aria-label="Mapa y resumen">
+  <h1 class="visually-hidden">Tiempo en Popayán y mapa de radar</h1>
+  <aside id="summary"><p class="card"><span class="loader"></span> Consultando las estaciones…</p></aside>
+  <section class="scene" id="scene" aria-label="Mapa del radar experimental">
+    <div class="viewport">
+    <div id="map" role="region" aria-label="Mapa de Popayán y estaciones"></div>
+    <div class="maptop">
+      <div class="float switch"><button id="city">Ciudad</button><button id="town">Municipio</button></div>
+      <button class="float" id="layers" aria-controls="settings" aria-expanded="false"><i data-icon="layers"></i>Capas</button>
+      <button class="float" id="expand" title="Ampliar mapa" aria-label="Ampliar mapa" aria-pressed="false"><i data-icon="expand"></i></button>
+    </div>
+    <div class="maptools float"><button id="plus" aria-label="Acercar"><i data-icon="plus"></i></button><button id="minus" aria-label="Alejar"><i data-icon="minus"></i></button><button id="center" aria-label="Centrar mapa en Popayán"><i data-icon="center"></i></button></div>
+    <div id="estimateFlag" hidden>Estimación · Sin medición directa</div>
+    <div id="cartoNote" role="status"></div>
+    </div>
+    <section id="settings" class="float" hidden aria-label="Ajustar capas">
+      <div class="row"><h2>Capas del mapa</h2><button id="close" aria-label="Cerrar capas"><i data-icon="close"></i></button></div>
+      <h3>Radar experimental</h3>
+      <label><input type="checkbox" id="showRadar" checked> Ecos de radar</label>
+      <label>Opacidad <input id="opacity" type="range" min="10" max="100" value="78"><output for="opacity">78%</output></label>
+      <label><input type="checkbox" id="smooth" checked> Suavizado visual</label>
+      <label><input type="checkbox" id="urban" aria-describedby="urbanHelp"> Estimar ecos en el centro</label>
+      <p id="urbanHelp">Solo Munchique. El contorno violeta identifica la estimación. Se usan ecos cercanos y su movimiento. Puede haber errores o áreas sin estimar.</p>
+      <label><input type="checkbox" id="masks" checked> Zonas ocultas por símbolos</label>
+      <h3>Mapa y estaciones</h3>
+      <label><input type="checkbox" id="markers" checked aria-describedby="stationHelp"> Estaciones</label>
+      <p id="stationHelp">Cuando los iconos se separan, una línea señala la ubicación de cada estación. El marcador gris con un guion indica que falta la lectura del mapa. Abre la estación para consultar sus sensores.</p>
+      <label><input type="checkbox" id="boundary" checked> Límite municipal</label>
+      <label><input type="checkbox" id="tiles" checked> Calles · OpenStreetMap</label>
+      <p class="muted">El rayado marca datos ocultos por símbolos. Los textos también pueden tapar ecos. Sin color no implica tiempo seco. El suavizado solo cambia la presentación.</p>
+      <a href="#fuentes">Cómo interpretar el radar →</a>
+    </section>
+    <section class="timeline" aria-label="Reproducción de radar">
+      <div class="row radarhead"><div class="inline"><i data-icon="radar"></i><label for="product">Radar <span>IDEAM</span></label>
+      <select id="product" aria-label="Producto de radar"><option value="auto">Automático</option><option value="munchique">Munchique</option><option value="composite">Compuesto</option></select></div>
+      <div class="radarDate"><div id="state" aria-live="off"></div><span id="frameTime">Cargando…</span></div></div>
+      <div class="controls"><button id="play" aria-label="Reproducir" disabled><i data-icon="play"></i></button>
+      <button id="prev" aria-label="Imagen anterior" disabled><i data-icon="prev"></i></button>
+      <div class="track"><input id="seek" type="range" aria-label="Hora de radar" min="0" max="1" value="0" disabled><div id="ticks"></div></div>
+      <button id="next" aria-label="Imagen siguiente" disabled><i data-icon="next"></i></button></div>
+      <div class="legend">
+       <span class="experimental">Radar experimental · IDEAM</span>
+       <div class="intensity" title="Orden de colores orientativo. No equivale a milímetros de lluvia.">Eco <span>menor</span><span class="ramp" aria-hidden="true"></span>mayor</div>
+       <span id="maskNote" hidden><span class="hatch" aria-hidden="true"></span> Datos ocultos por símbolos</span>
+       <a id="original" target="_blank" rel="noopener" hidden>GIF original ↗</a>
+      </div>
+      <div id="urbanNote" role="status" hidden></div>
+      <div id="radarError" role="status"></div>
+    </section>
+  </section>
+ </section>
+ <article id="page" hidden></article>
+</main>
+<noscript>Activa JavaScript para consultar el mapa y los datos.</noscript>
+</body></html>

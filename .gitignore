@@ -1,0 +1,12 @@
+data/
+bin/
+*.sqlite*
+*.db
+*.radar/
+.env
+*.log
+/tiempo-popayan
+/tiempo-popayan.exe
+
+# Checksums del paquete de distribucion
+/SHA256SUMS

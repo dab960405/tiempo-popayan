@@ -1,0 +1,300 @@
+{
+  "stations": [
+    {
+      "id": "SKPP",
+      "name": "Aeropuerto Guillermo León Valencia",
+      "latitude": 2.453,
+      "longitude": -76.609,
+      "sourceId": "metar",
+      "sensors": [
+        {
+          "sensorId": "temp",
+          "variable": "Temperatura",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "dewp",
+          "variable": "Punto de rocío",
+          "unit": "°C",
+          "min": -80,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "wspd",
+          "variable": "Viento",
+          "unit": "kt",
+          "min": 0,
+          "max": 250,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "altim",
+          "variable": "Ajuste altimétrico",
+          "unit": "hPa",
+          "min": 800,
+          "max": 1100,
+          "periodMinutes": null
+        }
+      ]
+    },
+    {
+      "id": "0026015010",
+      "name": "El Tablazo",
+      "latitude": 2.474833056,
+      "longitude": -76.58129361,
+      "sourceId": "ideam",
+      "sensors": [
+        {
+          "sensorId": "0240",
+          "variable": "Precipitación acumulada 10 minutos",
+          "unit": "mm",
+          "min": 0,
+          "max": 500,
+          "periodMinutes": 10
+        },
+        {
+          "sensorId": "0068",
+          "variable": "Temperatura del aire a 2 metros",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0069",
+          "variable": "Temperatura máxima del Aire a 2 metros",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0070",
+          "variable": "Temperatura mínima del Aire a 2 metros",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0027",
+          "variable": "Humedad relativa del aire a 2 metros horaria",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0103",
+          "variable": "Velocidad del viento cada 10 minutos",
+          "unit": "m/s",
+          "min": 0,
+          "max": 150,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0104",
+          "variable": "Dirección del viento cada 10 minutos",
+          "unit": "deg",
+          "min": 0,
+          "max": 360,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0255",
+          "variable": "Presión atmosférica horaria",
+          "unit": "hPa",
+          "min": 400,
+          "max": 1100,
+          "periodMinutes": null
+        }
+      ]
+    },
+    {
+      "id": "0026015040",
+      "name": "Arrayanales",
+      "latitude": 2.448041111,
+      "longitude": -76.43574694,
+      "sourceId": "ideam",
+      "sensors": [
+        {
+          "sensorId": "0240",
+          "variable": "Precipitación acumulada 10 minutos",
+          "unit": "mm",
+          "min": 0,
+          "max": 500,
+          "periodMinutes": 10
+        },
+        {
+          "sensorId": "0068",
+          "variable": "Temperatura del aire a 2 metros",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0069",
+          "variable": "Temperatura máxima del Aire a 2 metros",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0070",
+          "variable": "Temperatura mínima del Aire a 2 metros",
+          "unit": "°C",
+          "min": -50,
+          "max": 60,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0027",
+          "variable": "Humedad relativa del aire a 2 metros horaria",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0103",
+          "variable": "Velocidad del viento cada 10 minutos",
+          "unit": "m/s",
+          "min": 0,
+          "max": 150,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0104",
+          "variable": "Dirección del viento cada 10 minutos",
+          "unit": "deg",
+          "min": 0,
+          "max": 360,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0255",
+          "variable": "Presión atmosférica horaria",
+          "unit": "hPa",
+          "min": 400,
+          "max": 1100,
+          "periodMinutes": null
+        }
+      ]
+    },
+    {
+      "id": "0026027200",
+      "name": "Puente Carretera",
+      "latitude": 2.53675,
+      "longitude": -76.558444444,
+      "sourceId": "ideam",
+      "sensors": [
+        {
+          "sensorId": "0240",
+          "variable": "Precipitación acumulada 10 minutos",
+          "unit": "mm",
+          "min": 0,
+          "max": 500,
+          "periodMinutes": 10
+        },
+        {
+          "sensorId": "0230",
+          "variable": "Nivel horario por sensor automático",
+          "unit": "cm",
+          "min": -1000,
+          "max": 10000,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0231",
+          "variable": "Nivel máximo horario",
+          "unit": "cm",
+          "min": -1000,
+          "max": 10000,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0232",
+          "variable": "Nivel mínimo horario",
+          "unit": "cm",
+          "min": -1000,
+          "max": 10000,
+          "periodMinutes": null
+        }
+      ]
+    },
+    {
+      "id": "2601700104",
+      "name": "Molinos",
+      "latitude": 2.439472222,
+      "longitude": -76.574280556,
+      "sourceId": "ideam",
+      "sensors": [
+        {
+          "sensorId": "0240",
+          "variable": "Precipitación acumulada 10 minutos",
+          "unit": "mm",
+          "min": 0,
+          "max": 500,
+          "periodMinutes": 10
+        },
+        {
+          "sensorId": "0230",
+          "variable": "Nivel horario por sensor automático",
+          "unit": "cm",
+          "min": -1000,
+          "max": 10000,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0231",
+          "variable": "Nivel máximo horario",
+          "unit": "cm",
+          "min": -1000,
+          "max": 10000,
+          "periodMinutes": null
+        },
+        {
+          "sensorId": "0232",
+          "variable": "Nivel mínimo horario",
+          "unit": "cm",
+          "min": -1000,
+          "max": 10000,
+          "periodMinutes": null
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "metar": {
+      "name": "NOAA · Aviation Weather Center",
+      "intervalMinutes": 15,
+      "freshMinutes": 120,
+      "url": "https://aviationweather.gov/data/api/",
+      "note": "METAR SKPP describe el aeropuerto. El viento se expresa en nudos. Se usa el instante observado, no la descarga."
+    },
+    "ideam": {
+      "name": "IDEAM · Datos abiertos",
+      "intervalMinutes": 30,
+      "freshMinutes": null,
+      "url": "https://www.datos.gov.co/d/57sv-p2fu",
+      "note": "Lecturas automáticas sin validación meteorológica confirmada. Las fechas carecen de zona verificable. El sensor 0240 declara 10 minutos, sin indicar el extremo del intervalo. No se calculan totales."
+    },
+    "forecast": {
+      "name": "Open-Meteo",
+      "intervalMinutes": 60,
+      "freshMinutes": 180,
+      "url": "https://open-meteo.com/",
+      "note": "Modelo para 2,45° N y 76,61° O. Datos adaptados a hora colombiana, CC BY 4.0. La precipitación y la probabilidad de superar 0,1 mm corresponden a la hora anterior."
+    }
+  },
+  "target": {
+    "latitude": 2.45,
+    "longitude": -76.61
+  }
+}

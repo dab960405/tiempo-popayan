@@ -1,0 +1,92 @@
+[
+  {
+    "stamp": "2612252025",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225202504.RAW2K27",
+    "name": "CEM261225202504.RAW2K27",
+    "sha256": "23456dc994c485c2b86ba91e9452ca6986bf11459c49043257fe0eb4fb66bf30"
+  },
+  {
+    "stamp": "2612252030",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225203004.RAW2K2K",
+    "name": "CEM261225203004.RAW2K2K",
+    "sha256": "248c9ae319b24206df16f12d101fc19a321a236fcfa46b5873cf8e0e9658e187"
+  },
+  {
+    "stamp": "2612252035",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225203504.RAW2K2Y",
+    "name": "CEM261225203504.RAW2K2Y",
+    "sha256": "3b9a64aa1b4107b565600c7421c5edb8ffbcaf3d43ea73376811822074bfe5ab"
+  },
+  {
+    "stamp": "2612252050",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225205004.RAW2K41",
+    "name": "CEM261225205004.RAW2K41",
+    "sha256": "d2d028b59cbdbdf876dc0f27e0359942a0104ffb0ebe2ef1e1fadd7170b17b25"
+  },
+  {
+    "stamp": "2612252055",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225205504.RAW2K4D",
+    "name": "CEM261225205504.RAW2K4D",
+    "sha256": "915e3209fda84b174d819c8c2a0440fe26b0a4aac5b9e60d14ec3d49da872461"
+  },
+  {
+    "stamp": "2612252100",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225210004.RAW2K4S",
+    "name": "CEM261225210004.RAW2K4S",
+    "sha256": "edcf32d37fdd5c2422f6857393647cbcd48e02347e53ae545d8399f7ab6ea74e"
+  },
+  {
+    "stamp": "2612252120",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225212005.RAW2K67",
+    "name": "CEM261225212005.RAW2K67",
+    "sha256": "d08c28535524fc647dc5fa053e007a7910fcedc8dbe6b103a138253b32ccdf23"
+  },
+  {
+    "stamp": "2612252125",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225212504.RAW2K6K",
+    "name": "CEM261225212504.RAW2K6K",
+    "sha256": "1601515c918c6c189846396cea6e784940090f62d717a0012b0e78566c6a4a78"
+  },
+  {
+    "stamp": "2612252130",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/25/Munchique/CEM261225213005.RAW2K6Y",
+    "name": "CEM261225213005.RAW2K6Y",
+    "sha256": "a9769c6412b029032d37f6b1bb471e951a55416b89d27d7d4b09197668f69164"
+  },
+  {
+    "stamp": "2612281850",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/28/Munchique/CEM261228185003.RAW2VC4",
+    "name": "CEM261228185003.RAW2VC4",
+    "sha256": "3208bb8bac0e19bd5963321dd6e5dda2b203134a15420923059e63c27e6fa421"
+  },
+  {
+    "stamp": "2612281855",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/28/Munchique/CEM261228185504.RAW2VCG",
+    "name": "CEM261228185504.RAW2VCG",
+    "sha256": "80ae9e9cd4df6339a06c5d429e8fef40b0630f38603d9c6539032e48b3ef8637"
+  },
+  {
+    "stamp": "2612281900",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/28/Munchique/CEM261228190004.RAW2VCV",
+    "name": "CEM261228190004.RAW2VCV",
+    "sha256": "6fd862a8b1d18b03ebf761c6e3f338fc8abc83174aa314153f8e4e6448b9b266"
+  },
+  {
+    "stamp": "2612282050",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/28/Munchique/CEM261228205004.RAW2VLV",
+    "name": "CEM261228205004.RAW2VLV",
+    "sha256": "966bd54c39064bad611bde1791b2fed74b6bb0d8dcfd420b0dde66097377209f"
+  },
+  {
+    "stamp": "2612282055",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/28/Munchique/CEM261228205504.RAW2VM7",
+    "name": "CEM261228205504.RAW2VM7",
+    "sha256": "6b337efc4de84751767c595a33d44e5cac2b3fa55d1b6343f04d7dbc53eca5e7"
+  },
+  {
+    "stamp": "2612282100",
+    "url": "https://s3-radaresideam.s3.amazonaws.com/l2_data/2026/12/28/Munchique/CEM261228210004.RAW2VMK",
+    "name": "CEM261228210004.RAW2VMK",
+    "sha256": "ae3c03321e1d372b9b7e931c3a718fdb3b712916448842a61d5d7fab14ab400d"
+  }
+]

@@ -1,0 +1,14 @@
+*
+!go.mod
+!go.sum
+!*.go
+!catalog.json
+!schema.sql
+!web/
+!web/**
+!docs/
+!docs/**
+!fixtures/
+!fixtures/**
+!testdata/
+!testdata/**
