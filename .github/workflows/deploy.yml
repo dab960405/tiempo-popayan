@@ -2,6 +2,19 @@ name: Azure CD
 
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Operation
+        required: true
+        type: choice
+        default: verify
+        options:
+          - verify
+          - deploy
+      digest:
+        description: SHA256 digest of the published image
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -12,9 +25,9 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify Azure access
+    name: Verify and deploy
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment: production
 
     permissions:
@@ -24,6 +37,23 @@ jobs:
     steps:
       - name: Validate branch
         run: test "$GITHUB_REF" = "refs/heads/main"
+
+      - name: Validate operation
+        env:
+          OPERATION: ${{ inputs.operation }}
+          DIGEST: ${{ inputs.digest }}
+        run: |
+          case "$OPERATION" in
+            verify) ;;
+            deploy) [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]] ;;
+            *) exit 1 ;;
+          esac
+
+      - name: Checkout deployment script
+        if: inputs.operation == 'deploy'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       - name: Authenticate to Azure
         uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
@@ -60,3 +90,43 @@ jobs:
 
           printf '%s\n' "$result"
           grep -Fxq 'AZURE_VM_HEALTH_OK' <<< "$result"
+
+      - name: Deploy verified image
+        if: inputs.operation == 'deploy'
+        env:
+          DIGEST: ${{ inputs.digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          remote="$RUNNER_TEMP/tiempo-deploy.sh"
+
+          {
+            printf "bash -s -- '%s' <<'TIEMPO_DEPLOY_EOF'\n" "$DIGEST"
+            cat scripts/deploy-azure.sh
+            printf '\nTIEMPO_DEPLOY_EOF\n'
+          } > "$remote"
+
+          result=$(az vm run-command invoke \
+            -g rg-tiempo-popayan-prod \
+            -n vm-tiempo-popayan-prod \
+            --command-id RunShellScript \
+            --scripts @"$remote" \
+            --query 'value[].message' -o tsv)
+
+          printf '%s\n' "$result"
+          grep -Fxq 'DEPLOYMENT_OK' <<< "$result"
+
+      - name: Verify public HTTPS
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          base="https://tiempo-popayan.chilecentral.cloudapp.azure.com"
+
+          curl -fsS --max-time 10 --retry 3 "$base/healthz" |
+            python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["ok"] is True and d["mode"] == "LIVE"'
+
+          curl -fsS --max-time 15 --retry 3 "$base/" -o /dev/null
+
+          echo "PASS: servicio publico disponible"
