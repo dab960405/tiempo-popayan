@@ -108,4 +108,3 @@ type batch struct {
 	Failure   string
 	Retry     time.Duration
 }
-
