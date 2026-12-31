@@ -12,3 +12,5 @@
 !fixtures/**
 !testdata/
 !testdata/**
+
+!THIRD_PARTY.txt

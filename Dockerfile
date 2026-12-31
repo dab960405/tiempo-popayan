@@ -8,6 +8,7 @@ RUN go test ./... && go build -trimpath -ldflags="-s -w" -o /out/tiempo .
 RUN mkdir /data && touch /data/.keep
 
 FROM scratch
+COPY THIRD_PARTY.txt /THIRD_PARTY.txt
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=build --chown=1000:1000 /data /data
 COPY --from=build /out/tiempo /tiempo

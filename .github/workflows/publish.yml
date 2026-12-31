@@ -1,0 +1,108 @@
+name: Publish Docker image
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Docker image version
+        required: true
+        type: string
+        default: '0.4.0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-image
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Validate release
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate branch and version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          test "${#VERSION}" -le 128
+
+  verify:
+    name: Run CI
+    needs: preflight
+    uses: ./.github/workflows/test.yml
+    with:
+      skip_image: true
+
+  publish:
+    name: Build, test and publish
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      packages: write
+
+    env:
+      IMAGE: ghcr.io/dab960405/tiempo-popayan
+      VERSION: ${{ inputs.version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Validate Compose
+        run: docker compose config --quiet
+
+      - name: Build Docker image
+        run: |
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.version=${VERSION}" \
+            -t "$IMAGE:$VERSION" .
+
+      - name: Smoke test
+        run: bash scripts/ci-smoke.sh "$IMAGE:$VERSION"
+
+      - name: Authenticate to GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GH_TOKEN" |
+            docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Publish verified image
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if docker manifest inspect "$IMAGE:$VERSION" >/dev/null 2>&1; then
+            echo "::error::La version ya existe. Utilice otra etiqueta."
+            exit 1
+          fi
+
+          docker push "$IMAGE:$VERSION" 2>&1 |
+            tee "$RUNNER_TEMP/ghcr-push.log"
+
+          digest=$(sed -nE 's/.*digest: (sha256:[0-9a-f]{64}).*/\1/p' \
+            "$RUNNER_TEMP/ghcr-push.log" | tail -1)
+
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+
+          {
+            echo "## Published Docker image"
+            echo "- Version: $VERSION"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Image: $IMAGE:$VERSION"
+            echo "- Digest: $IMAGE@$digest"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Logout
+        if: always()
+        run: docker logout ghcr.io
