@@ -134,6 +134,8 @@ El [informe histórico de validación técnica del núcleo Go (fase 05)](docs/In
 
 Para conocer los resultados y límites del ensayo previo a la implementación, consulta la [investigación exploratoria de fuentes y el piloto de ingesta del 28 de diciembre de 2026](docs/Investigacion-fuentes-piloto-2026-12-28.md). Es evidencia histórica, no una descripción de las fuentes activas del producto.
 
+La [investigación de radar y cartografía del 29 de diciembre de 2026](docs/Investigacion-radar-cartografia-2026-12-29.md) documenta las fuentes alternativas descartadas en los ensayos, el origen del límite DANE y la evidencia de las dos rondas de GIF que precedieron a su integración.
+
 ## Datos y límites
 
 | Fuente | Consulta | Tratamiento |
