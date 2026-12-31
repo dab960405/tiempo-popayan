@@ -128,6 +128,8 @@ En Windows cambia la salida a `bin/tiempo-popayan.exe`. Para medir la lectura lo
 
 Se conserva el monolito con una goroutine por proveedor. Las descargas ocurren fuera de las transacciones. Una conexión SQLite local serializa las escrituras y mantiene las opciones de conexión. Las consultas compuestas leen un conjunto consistente respecto a los lotes entrantes. Se eligió [ncruces/go-sqlite3](https://pkg.go.dev/github.com/ncruces/go-sqlite3/driver) como controlador database/sql para compilar Windows y Linux sin CGO. Las dependencias se fijan en go.mod y go.sum. Las licencias se incluyen en THIRD_PARTY.txt.
 
+El [registro de decisiones de arquitectura y dimensionamiento preliminar](docs/decisiones-arquitectura.md) conserva las alternativas evaluadas, el ensayo sintético de SQLite y los criterios históricos de reevaluación.
+
 Para conocer los resultados y límites del ensayo previo a la implementación, consulta la [investigación exploratoria de fuentes y el piloto de ingesta del 28 de diciembre de 2026](docs/Investigacion-fuentes-piloto-2026-12-28.md). Es evidencia histórica, no una descripción de las fuentes activas del producto.
 
 ## Datos y límites
