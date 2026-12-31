@@ -4,6 +4,8 @@ Versión de la interfaz. El backend y la API se mantienen en 0.3.4.
 
 Backend en Go, SQLite y cliente HTML, CSS y JavaScript. El ejecutable incluye el frontend, la API, el esquema y las capturas del piloto. No necesitas Node.js, npm, Go ni un servidor adicional para ejecutar los binarios incluidos. Los datos en vivo requieren conexión a Internet.
 
+La [investigación de producto y experiencia de usuario](docs/producto-y-ux.md) recoge el propósito de Tiempo Popayán, el análisis de referentes, los requisitos funcionales y las decisiones de alcance que guiaron el desarrollo.
+
 ## Inicio rápido
 
 Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `tiempo-popayan-v0.4.0`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.
