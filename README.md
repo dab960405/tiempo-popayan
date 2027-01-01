@@ -6,6 +6,8 @@ Backend en Go, SQLite y cliente HTML, CSS y JavaScript. El ejecutable incluye el
 
 La [investigación de producto y experiencia de usuario](docs/producto-y-ux.md) recoge el propósito de Tiempo Popayán, el análisis de referentes, los requisitos funcionales y las decisiones de alcance que guiaron el desarrollo.
 
+El [informe de validación del despliegue inicial (fase 07)](docs/Informe-07.md) recoge el ensayo Docker, las decisiones de dimensionamiento y operación en Azure, HTTPS, la prueba de persistencia y la transición posterior a CI/CD. Las mediciones corresponden al laboratorio histórico; no certifican el estado actual.
+
 ## Inicio rápido
 
 Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `tiempo-popayan-v0.4.0`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.
