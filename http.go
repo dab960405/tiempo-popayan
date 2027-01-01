@@ -16,7 +16,21 @@ type service struct {
 	clock func() time.Time
 }
 
+func init() {
+	files, err := assets.ReadDir("web/landscapes")
+	if err != nil {
+		panic(err)
+	}
+	for _, f := range files {
+		if !f.IsDir() && strings.HasSuffix(f.Name(), ".webp") {
+			path := "/landscapes/" + f.Name()
+			static[path] = [2]string{"web" + path, "image/webp"}
+		}
+	}
+}
+
 var static = map[string][2]string{
+	"/landscape.js":               {"web/landscape.js", "text/javascript"},
 	"/estimate.js":                {"web/estimate.js", "text/javascript"},
 	"/radar.js":                   {"web/radar.js", "text/javascript"},
 	"/popayan.geojson":            {"web/popayan.geojson", "application/geo+json"},
@@ -61,10 +75,17 @@ func (a service) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			missing()
 			return
 		}
+		if strings.HasPrefix(path, "/landscapes/") {
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		}
 		if strings.HasPrefix(path, "/vendor/") || path == "/popayan.geojson" {
 			w.Header().Set("Cache-Control", "public, max-age=86400")
 		}
-		w.Header().Set("Content-Type", file[1]+"; charset=utf-8")
+		contentType := file[1]
+		if contentType != "image/webp" {
+			contentType += "; charset=utf-8"
+		}
+		w.Header().Set("Content-Type", contentType)
 		w.Write(data)
 		return
 	}
@@ -91,6 +112,12 @@ func (a service) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	now := a.clock()
 	route := strings.TrimPrefix(path, "/api/v1/")
 	data := object{}
+	if route == "overview" {
+		w.Header().Set("Vary", "X-Popayan-Sky")
+		if r.Header.Get("X-Popayan-Sky") == "1" {
+			data["sky"] = a.store.visibleSky(now)
+		}
+	}
 	switch route {
 	case "overview", "forecast", "sources", "stations":
 		if route == "overview" || route == "stations" {

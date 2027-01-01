@@ -29,7 +29,7 @@ function table(head,rows) {
 }
 let data,lastSummary,horizon=12, range=24, version=0
 async function get(path){
-  const res=await fetch('/api/v1/'+path,{signal:AbortSignal.timeout(8000)})
+  const res=await fetch('/api/v1/'+path,{signal:AbortSignal.timeout(8000),headers:path==='overview'?{'X-Popayan-Sky':'1'}:{}})
   if(!res.ok) throw Error()
   return res.json()
 }
@@ -208,7 +208,20 @@ function render(){
  const focusedKey=sourceFocused&&detailKey(sourceFocused)
  if(data){
   if(isMap&&data!==lastSummary){
-   $('#summary').innerHTML=summary()
+   // Preserve the active scene and keyboard focus across data refreshes.
+   const panel=$('#summary')
+   const view=document.createElement('template')
+   view.innerHTML=summary()
+   const current=panel.querySelector('.weather')
+   if(current){
+    const fresh=view.content.querySelector('.weather')
+    for(const key of ['.temp','.when'])current.querySelector(key).innerHTML=fresh.querySelector(key).innerHTML
+    const card=panel.querySelector('.climate')
+    card.querySelector('.metrics').replaceWith(view.content.querySelector('.metrics'))
+    view.content.querySelector('.climate').remove()
+    while(card.nextSibling)card.nextSibling.remove()
+    panel.append(view.content)
+   }else panel.replaceChildren(view.content)
    lastSummary=data
   }
   if(!isMap){

@@ -53,7 +53,13 @@
     "/api/v1/overview": {
       "get": {
         "summary": "Resumen de puntos, modelo y sincronizaciones",
-        "parameters": [],
+        "parameters": [
+          {
+            "in": "header", "name": "X-Popayan-Sky", "required": false,
+            "description": "Con 1 solicita el cielo observado en SKPP para la ilustración.",
+            "schema": { "type": "string", "enum": ["1"] }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Consulta local",
@@ -84,6 +90,16 @@
                       "items": {
                         "$ref": "#/components/schemas/Source"
                       }
+                    },
+                    "sky": {
+                      "description": "Último METAR de SKPP en memoria. Nulo sin informe reciente válido. Una cadena vacía indica información no especificada.",
+                      "type": ["object", "null"],
+                      "properties": {
+                        "observedAt": {"type":"string","format":"date-time"},
+                        "cover": {"type":"string","enum":["","SKC","CLR","FEW","SCT","BKN","OVC"]},
+                        "weather": {"type":"string","maxLength":64}
+                      },
+                      "required": ["observedAt","cover","weather"]
                     },
                     "forecast": {
                       "$ref": "#/components/schemas/Forecast"

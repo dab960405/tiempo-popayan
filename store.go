@@ -14,6 +14,7 @@ import (
 )
 
 type store struct {
+	sky *skyReport
 	*sql.DB
 	consistent sync.RWMutex
 }
@@ -218,7 +219,13 @@ func (s *store) commit(id string, b batch, started, now time.Time) (object, erro
 	if _, err = tx.Exec("INSERT OR REPLACE INTO sync VALUES(?,?)", id, string(raw)); err != nil {
 		return nil, err
 	}
-	return info, tx.Commit()
+	if err = tx.Commit(); err == nil && id == "metar" {
+		s.sky = nil
+		if status == "OK" {
+			s.sky = b.sky
+		}
+	}
+	return info, err
 }
 
 func backup(path, dest string) error {

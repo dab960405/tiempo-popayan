@@ -1,6 +1,6 @@
 # Tiempo Popayán · 0.4.0
 
-Versión de la interfaz. El backend y la API se mantienen en 0.3.4.
+Edición local con [paisajes meteorológicos](docs/paisajes.md). Se conserva el contrato predeterminado de la API 0.3.4 y se añade una opción de lectura para la tarjeta de SKPP.
 
 Backend en Go, SQLite y cliente HTML, CSS y JavaScript. El ejecutable incluye el frontend, la API, el esquema y las capturas del piloto. No necesitas Node.js, npm, Go ni un servidor adicional para ejecutar los binarios incluidos. Los datos en vivo requieren conexión a Internet.
 
@@ -12,7 +12,7 @@ El [Informe 08 — CI/CD](docs/Informe-08.md) documenta el flujo operativo GitHu
 
 ## Inicio rápido
 
-Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `tiempo-popayan-v0.4.0`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.
+Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `tiempo-popayan-paisajes`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.
 
 | Modo | Windows x64 | Ubuntu WSL x86-64 | Navegador |
 |---|---|---|---|

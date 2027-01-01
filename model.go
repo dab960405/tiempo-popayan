@@ -101,6 +101,7 @@ type prediction struct {
 	Status    string            `json:"status,omitempty"`
 }
 type batch struct {
+	sky       *skyReport
 	Rows      []observation
 	Forecast  *prediction
 	Rejected  int

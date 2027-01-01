@@ -79,7 +79,9 @@ func addMETAR(b *batch, r object, now time.Time) {
 		o.Value = v
 		b.Rows = append(b.Rows, o)
 	}
-	if len(b.Rows) == before {
+	if len(b.Rows) > before {
+		b.rememberSky(*base.At, r)
+	} else {
 		b.Rejected++
 	}
 }
