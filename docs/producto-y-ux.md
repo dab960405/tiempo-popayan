@@ -58,6 +58,14 @@ La interfaz inicial era una propuesta de dos modos (consulta rápida y exploraci
 
 Las dos funcionalidades del prototipo que no se conservan literalmente (selector general de variables en el mapa y gráficas de historial de estaciones) son mejoras opcionales, no defectos ni compromisos de desarrollo. No conviene introducir un conteo de estaciones con lluvia reciente hasta contar con una base temporal verificable.
 
+### Cómo leer el resumen del pronóstico (F03)
+
+En la [vista Pronóstico](../web/app.js), «Mayor prob. de lluvia» es el porcentaje horario más alto de la ventana elegida. Para planear una salida, consulta las horas del trayecto en la tabla. El resumen por sí solo no indica la probabilidad de que llueva al menos una vez durante toda la ventana ni cuántas horas lloverá. Los milímetros y el porcentaje de cada marca se refieren a la hora anterior. La temperatura corresponde al instante indicado.
+
+**Ejemplo en REPLAY.** Con el [reloj de reproducción](../fixtures/origin.json) del 28 de diciembre de 2026 a las 13:44 de Colombia, la ventana de 12 h de la [captura de Open-Meteo](../fixtures/forecast.json) muestra un máximo del 100 %. La fila de la 01:00 del día 29 marca un 75 % para el intervalo de 00:00 a 01:00. Al elegir 48 h quedan 34 filas porque la [API](../queries.go) conserva solo las marcas futuras.
+
+La mínima, la máxima y el mayor porcentaje se calculan por separado con los valores numéricos disponibles. Si falta una temperatura, la línea se interrumpe en ese punto. Un guion indica ausencia de valor. Cuando ya no quedan horas vigentes, desaparece el resumen.
+
 ### Productos complementarios y límites de alcance
 
 | Candidato | Decisión inicial y evolución |
@@ -89,3 +97,16 @@ Los informes posteriores conservan la evidencia de implementación y las limitac
 - [Evaluación visual y funcional (v0.4.0)](Informe-040.html): comparación antes/después, pruebas automatizadas de navegador y restricciones de accesibilidad y disponibilidad.
 
 La investigación inicial omitió por decisión de alcance el ensayo de adquisición de 24 horas. Las verificaciones puntuales posteriores no demuestran continuidad prolongada de los proveedores. No se realizaron pruebas con usuarios que confirmaran la hipótesis de valor. Por ello, cualquier futuro cambio debe conservar estas distinciones y basarse en evidencia de utilidad.
+
+### Alcance de las pruebas de interfaz en 0.4.0
+
+Los cuatro recorridos de Playwright usan `--replay` y bloquean las teselas de OpenStreetMap. Así se pueden repetir fallos en el navegador sin alterar la captura ni depender de los proveedores. La carga real del callejero se inspecciona por separado con [map-check.cjs](../scripts/map-check.cjs).
+
+| Pregunta de revisión | Evidencia reproducible |
+| --- | --- |
+| ¿La estimación se distingue del original y se retira si falta señal? | [browser.cjs](../scripts/browser.cjs) compara fotogramas de Munchique con estimación parcial y abstención. También comprueba la selección manual frente al cambio automático de radar. |
+| ¿La hora sigue correspondiendo a la imagen visible? | [regression.cjs](../scripts/regression.cjs) interrumpe la carga inicial y luego un cambio de fotograma. En el segundo caso se conserva la imagen anterior con su hora. |
+| ¿Se puede usar cada ficha en horizontal? | [estaciones.cjs](../scripts/estaciones.cjs) toca el centro de cada marcador a 844 × 390, contrasta el identificador del enlace y cierra la ficha. Este último paso detecta si el botón Capas tapa el cierre, como ocurrió durante el rediseño. |
+| ¿Coinciden los porcentajes con la API y se mantiene el foco en el mapa ampliado? | [interfaz.cjs](../scripts/interfaz.cjs) contrasta el resumen y los porcentajes horarios de las tres ventanas con la API, simula datos parciales y vencidos, y comprueba la navegación con Tab y Escape. |
+
+En cada cambio de `main`, la [CI](../.github/workflows/test.yml) incluye pruebas del estimador y una [comprobación HTTP en Docker](../scripts/ci-smoke.sh). Los recorridos de navegador se ejecutan aparte. En modo real, [live-check.cjs](../scripts/live-check.cjs) puede pasar aunque una fuente falle, como ocurrió con METAR en la [evaluación de la interfaz](Informe-040.html). Para comprobar la ingesta de las tres fuentes del núcleo se usa [`--check-live`](../main.go). El radar tiene diagnóstico independiente.
