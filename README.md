@@ -8,6 +8,8 @@ La [investigación de producto y experiencia de usuario](docs/producto-y-ux.md) 
 
 El [informe de validación del despliegue inicial (fase 07)](docs/Informe-07.md) recoge el ensayo Docker, las decisiones de dimensionamiento y operación en Azure, HTTPS, la prueba de persistencia y la transición posterior a CI/CD. Las mediciones corresponden al laboratorio histórico; no certifican el estado actual.
 
+El [Informe 08 — CI/CD](docs/Informe-08.md) documenta el flujo operativo GitHub Actions → GHCR → Azure, la promoción manual por digest, la autenticación federada, las pruebas aisladas de rollback e idempotencia y la evidencia de la primera actualización en producción. Un push a `main` ejecuta CI; la publicación y el despliegue son operaciones manuales independientes.
+
 ## Inicio rápido
 
 Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `tiempo-popayan-v0.4.0`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.

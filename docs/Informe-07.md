@@ -92,6 +92,8 @@ El procedimiento manual fue la referencia operativa de partida, no un requisito 
 
 Una comprobación de salud local o pública correcta no sustituye el diagnóstico de ingesta ni certifica frescura de IDEAM o precisión del radar. No usar el procedimiento manual original para sobrescribir un despliegue posterior por digest. Este informe no ordena nuevos despliegues ni reproduce la propuesta de CI/CD que precedió a su implementación.
 
+El [Informe 08](Informe-08.md) amplía la evidencia de esta transición: publicación y descarga de la imagen por digest, configuración OIDC, rollback e idempotencia ensayados en laboratorio aislado, y verificación posterior de la actualización de producción.
+
 ## 6. Procedencia y límites de reproducibilidad
 
 Se recuperaron las salidas de terminal del laboratorio Docker en WSL y de la sesión SSH en Azure del 30 de diciembre de 2026 (HLC), las comprobaciones de inventario y disponibilidad de la suscripción y el registro de transferencia y copia. Los tiempos UTC del servidor corresponden al 31 de diciembre. No se incorporan registros en bruto, claves, datos de suscripción, direcciones personales ni copias de producción. La muestra de métricas completa y el archivo de imagen original no están versionados; los valores se conservan como evidencia histórica resumida. Las referencias de Actions de la sección anterior corresponden a comprobaciones posteriores, contrastadas con la configuración existente, no a reejecuciones durante esta consolidación. La facturación real, las copias programadas, la restauración completa de producción y las pruebas de carga sostenida no quedaron certificadas por el laboratorio inicial.
