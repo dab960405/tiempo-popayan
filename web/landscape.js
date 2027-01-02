@@ -46,6 +46,7 @@ function daylight(hour){
 
 // Only concurrent fresh SKPP readings. Never use forecast probabilities,
 // radar colours, dewpoint or undated rain samples to infer current weather.
+const rainLevel={drizzle:.16,light:.32,moderate:.63,heavy:1}
 function conditions(data,now){
   const plain={cloud:null,rain:0,fog:0,storm:false,wind:0}
   const metar=data.sources.find(s=>s.id==='metar')
@@ -54,6 +55,7 @@ function conditions(data,now){
   const age=now-Date.parse(temp?.observedAt)
   if(metar?.status!=='OK'||temp?.status!=='FRESH'||!Number.isFinite(temp.value)||
       !(age>=0 && age<=metar.freshMinutes*60000))return plain
+  plain.expiresAt=Date.parse(temp.observedAt)+metar.freshMinutes*60000
   const wind=airport.sensors.find(s=>s.sensorId==='wspd')?.latest
   if(wind?.status==='FRESH'&&wind.observedAt===temp.observedAt&&Number.isFinite(wind.value))
     plain.wind=clamp(wind.value/24)
@@ -63,15 +65,32 @@ function conditions(data,now){
   plain.cloud=cover.get(sky.cover)??null
   for(const group of (sky.weather||'').split(/\s+/)){
     // VC is vicinity only. TS without precipitation is not a rain report.
-    if(/^[-+]?TS(?:RA|DZ|RAGR|RAGS)?$/.test(group))plain.storm=true
+    if(/^[-+]?TS(?:RA|DZ|GR|GS|RAGR|RAGS|RADZ|DZRA)?$/.test(group))plain.storm=true
     if(/^(?:MI|BC|PR|FZ)?FG$/.test(group))plain.fog=.82
     if(group==='BR')plain.fog=Math.max(plain.fog,.38)
     if(/^[-+]?(?:TS|SH|FZ)?(?:RA|DZ|RADZ|DZRA|RAGR|RAGS)$/.test(group)){
-      const amount=group.includes('DZ')&&!group.includes('RA') ? .16:group[0]==='+'?1:group[0]==='-' ? .32:.63
+      const amount=group.includes('DZ')&&!group.includes('RA')?rainLevel.drizzle:
+        group[0]==='+'?rainLevel.heavy:group[0]==='-'?rainLevel.light:rainLevel.moderate
       plain.rain=Math.max(plain.rain,amount)
     }
   }
   return plain
+}
+
+const daytime=hour=>hour>=6&&hour<18
+// Labels, mascot and canvas all use the same validated METAR. A missing
+// cloud amount (including CAVOK/NSC/NCD alone) cannot establish clear sky.
+function presentation(wx,hour){
+  if(wx.storm)return ['Tormenta','tormenta','bolt']
+  if(wx.rain===rainLevel.heavy)return ['Aguacero','lluvia','rain']
+  if(wx.rain===rainLevel.moderate)return ['Lluvia','lluvia','rain']
+  if(wx.rain===rainLevel.light)return ['Lluvia','llovizna','rain']
+  if(wx.rain)return ['Llovizna','llovizna','drop']
+  if(wx.fog)return [wx.fog>.5?'Niebla':'Bruma','niebla','fog']
+  if(wx.cloud===null)return []
+  if(wx.cloud>.5)return ['Nublado','nublado','cloud']
+  if(wx.cloud>.3)return ['Parcial','parcial','partial']
+  return daytime(hour)?['Soleado','soleado','sun']:['Despejado','noche','moon']
 }
 
 function layer(w,h){
@@ -188,13 +207,13 @@ function compose(img,scene,w,h,hour,wx){
   const high=blend(l.top,haze,over),low=blend(l.low,grey,over)
   fill(sky,gradient(sky,h,[[0,color(high)],[.39,color(blend(l.mid,grey,over))],[.69,color(low)],[1,color(haze)]]),0,0,w,h)
   if(wx.cloud!==null && wx.cloud<.7 && !wx.rain && !wx.storm && !wx.fog){
-    if(l.lamps>.55){
+    if(!daytime(hour)&&l.lamps>.55){
       for(let i=0;i<56;i++){
         const x=random()*w,y=random()*h*.59,r=random()*h*.004+.4
         glow(sky,x,y,r*2.1,[255,251,216],l.lamps*random())
       }
     }
-    if(hour>=5.85&&hour<=18.2){
+    if(daytime(hour)){
       glow(sky,sun*w,sy*h,h*.47,[255,202,116],.51)
       glow(sky,sun*w,sy*h,h*.19,[255,248,188],.8)
       sky.fillStyle='#fff9d5';sky.beginPath();sky.arc(sun*w,sy*h,h*.078,0,Math.PI*2);sky.fill()
@@ -246,8 +265,7 @@ stage.className='landscape'
 stage.setAttribute('aria-hidden','true')
 const canvas=document.createElement('canvas')
 const ctx=canvas.getContext('2d',{alpha:false})
-if(!ctx)return
-stage.append(canvas)
+if(ctx)stage.append(canvas)
 const controls=document.createElement('div')
 controls.className='scene-tools'
 controls.innerHTML='<button type="button"></button><button type="button"></button>'
@@ -262,27 +280,40 @@ function label(){
   button(pause,paused?'Reanudar paisajes':'Pausar paisajes',paused?'M6 3 20 12 6 21Z':'M5 4H10V20H5ZM14 4H19V20H14Z')
 }
 label()
-let data,received,visible=false,active=-1,image,busy=false,skip=0
+let data,received,mapActive=false,visible=false,active=-1,image,busy=false,skip=0
 let draw,key,frame,timer,sleep,elapsed=0,rotationTime=0,lastTick=0,animate=false
 function stop(){
   clearTimeout(timer);clearTimeout(sleep);cancelAnimationFrame(frame);lastTick=0
 }
 function showing(){
-  return visible&&!document.hidden&&stage.isConnected&&stage.clientWidth>0
+  return ctx&&mapActive&&data&&visible&&!document.hidden&&stage.isConnected&&stage.clientWidth>0
 }
+const mascot=document.querySelector('.mascot')
 function update(){
   stop()
-  if(!showing())return
+  // The header remains visible on every route, even when the canvas sleeps.
+  const dt=data?.mode==='LIVE'?Math.max(0,Date.now()-received):0
+  const now=Date.parse(data?.asOf)+dt
+  const time=new Date(now-5*3600000) // Colombia, UTC−5
+  const hour=time.getUTCHours()+time.getUTCMinutes()/60
+  const wx=Number.isFinite(now)?conditions(data,now):null
+  const [word,dog='neutro',symbol]=wx?presentation(wx,hour):[]
+  if(mascot.dataset.dog!==dog)mascot.dataset.dog=dog
+  mascot.toggleAttribute('data-still',paused||reduce.matches||document.hidden)
+  const chip=document.querySelector('.condition')
+  if(chip){
+    chip.hidden=!word
+    if(chip.textContent!==(word||''))chip.innerHTML=word?icon(symbol)+word:''
+  }
+  if(wx&&data.mode==='LIVE'&&!document.hidden){
+    const expiry=wx.expiresAt?wx.expiresAt-now+1:Infinity
+    timer=setTimeout(update,Math.min(60000-now%60000+25,expiry))
+  }
+  if(!wx||!showing())return
   if(!image){advance();return}
   const scale=Math.min(2,devicePixelRatio||1,1000/stage.clientWidth)
   const w=Math.round(stage.clientWidth*scale),h=Math.round(stage.clientHeight*scale)
   if(!w||!h)return
-  const dt=data.mode==='REPLAY'?0:Math.max(0,Date.now()-received)
-  const now=Date.parse(data.asOf)+dt
-  if(!Number.isFinite(now))return
-  const time=new Date(now-5*3600000) // America/Bogota, UTC−5
-  const hour=time.getUTCHours()+time.getUTCMinutes()/60
-  const wx=conditions(data,now)
   const state=JSON.stringify([active,w,h,hour,wx])
   if(state!==key){
     key=state
@@ -293,7 +324,6 @@ function update(){
     draw(ctx,elapsed)
   }
   if(!paused)schedule()
-  if(data.mode!=='REPLAY')timer=setTimeout(update,60000-now%60000+25)
 }
 function schedule(){
   sleep=setTimeout(()=>{frame=requestAnimationFrame(tick)},animate?37:500)
@@ -321,7 +351,7 @@ async function advance(){
     await pic.decode()
     if(!showing())return
     let cover
-    if(image&&!reduce.matches&&canvas.animate){
+    if(image&&!paused&&!reduce.matches&&canvas.animate){
       cover=document.createElement('canvas')
       cover.width=canvas.width;cover.height=canvas.height
       cover.getContext('2d').drawImage(canvas,0,0)
@@ -339,12 +369,14 @@ async function advance(){
     skip=(skip+1)%scenes.length
     if(!image){
       stage.classList.remove('ready')
-      if(skip&&showing())timer=setTimeout(advance,450)
+      if(skip&&showing())sleep=setTimeout(advance,450)
     }
   }finally{busy=false}
 }
 function setMotion(value){
-  paused=value;label();update()
+  paused=value
+  if(paused)for(const fade of stage.getAnimations({subtree:true}))fade.finish()
+  label();update()
 }
 next.onclick=advance
 pause.onclick=()=>setMotion(!paused)
@@ -360,8 +392,8 @@ window.addEventListener('weather',event=>{
   const {data:latest,isMap}=event.detail
   if(data!==latest){data=latest;received=Date.now()}
   const panel=document.querySelector('.weather')
-  if(!isMap||!data||!panel){stop();return}
-  if(stage.parentElement!==panel){
+  mapActive=!!(isMap&&data&&panel&&ctx)
+  if(mapActive&&stage.parentElement!==panel){
     panel.prepend(stage)
     panel.append(controls)
   }

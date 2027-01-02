@@ -51,7 +51,7 @@ docker exec "$container" /tiempo --health
 
 echo "=== FRONTEND ==="
 frontend=$(curl -fsS --max-time 15 "$base/")
-grep -qi "Tiempo Popay" <<< "$frontend"
+grep -qi "MeteoPubenza" <<< "$frontend"
 echo "PASS: frontend disponible"
 
 echo "=== API OVERVIEW ==="

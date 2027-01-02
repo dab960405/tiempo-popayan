@@ -77,10 +77,10 @@ async function main(){
   await page.click('nav [href="#fuentes"]')
   await page.waitForTimeout(300)
   await snap('fuentes-parcial')
-  console.log('Resumen 503',await page.innerText('#mode'),await page.locator('.source').count())
+  console.log('Resumen 503',await page.innerText('#notice'),await page.locator('.source').count())
   assert.deepEqual(mismatches,[])
   assert.deepEqual(ticks,[true,true])
-  assert.equal(await page.innerText('#mode'),'Sin resumen')
+  assert.match(await page.innerText('#notice'),/No se pudieron consultar/)
   assert.match(await page.innerText('#page'),/Cerro Munchique/)
   assert.equal(await page.locator('.leaflet-echo-pane img').count(),1)
   assert.match(await page.innerText('#page'),/Compuesto nacional/)
@@ -94,7 +94,7 @@ async function main(){
   failed=false
   await reload()
   assert.equal(await page.locator('.source').count(),4)
-  assert.equal(await page.innerText('#mode'),'Modo en vivo')
+  assert.doesNotMatch(await page.innerText('#notice'),/Histórico|No se pudieron consultar/)
   assert.deepEqual(errors,[])
   console.log('OK selección, actualización, error parcial y recuperación')
  }finally{await browser.close()}

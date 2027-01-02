@@ -37,6 +37,10 @@ var static = map[string][2]string{
 	"/vendor/leaflet.css":         {"web/vendor/leaflet.css", "text/css"},
 	"/vendor/leaflet.js":          {"web/vendor/leaflet.js", "text/javascript"},
 	"/vendor/LEAFLET-LICENSE.txt": {"web/vendor/LEAFLET-LICENSE.txt", "text/plain"},
+	"/mascota.png":                {"web/mascota.png", "image/png"},
+	"/mascotas.webp":              {"web/mascotas.webp", "image/webp"},
+	"/vendor/fredoka.ttf":         {"web/vendor/fredoka.ttf", "font/ttf"},
+	"/vendor/FREDOKA-OFL.txt":     {"web/vendor/FREDOKA-OFL.txt", "text/plain"},
 	"/logo.svg":                   {"web/logo.svg", "image/svg+xml"},
 	"/":                           {"web/index.html", "text/html"},
 	"/app.js":                     {"web/app.js", "text/javascript"},
@@ -82,7 +86,7 @@ func (a service) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Cache-Control", "public, max-age=86400")
 		}
 		contentType := file[1]
-		if contentType != "image/webp" {
+		if !strings.HasPrefix(contentType, "image/") && !strings.HasPrefix(contentType, "font/") {
 			contentType += "; charset=utf-8"
 		}
 		w.Header().Set("Content-Type", contentType)

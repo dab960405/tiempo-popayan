@@ -26,6 +26,16 @@ El cliente solicita la misma ruta `GET /api/v1/overview` con la cabecera opciona
 
 Se admite un subconjunto de los [códigos de Aviation Weather Center](https://aviationweather.gov/help/data/). Las combinaciones no reconocidas se ignoran. Se aplica la vigencia de METAR declarada por el catálogo. En la [captura](../fixtures/metar.json) hay BKN y VCSH a las 13:00 del 28 de diciembre de 2026. A las 13:44 del reloj histórico se ven nubes sin lluvia local.
 
+## MeteoPubenza y el estado actual
+
+La mascota de las cuatro secciones y la etiqueta de la temperatura comparten la lectura de SKPP con el paisaje. La prioridad es tormenta, lluvia, llovizna, niebla, bruma y nubosidad. La lluvia fuerte se muestra como «Aguacero». La ligera dice «Lluvia» y usa el perro de llovizna. Para cielo despejado o pocas nubes se usa «Soleado» desde las 06:00 hasta antes de las 18:00 de Colombia y «Despejado» el resto del día.
+
+Si el parte vence o falta evidencia suficiente, la etiqueta se oculta y el perro queda neutro. Por sí solos, CAVOK, NSC y NCD no bastan para identificar cielo despejado. Describen condiciones de visibilidad y nubosidad significativa o el alcance de una detección automática. Véase la [guía METAR del Met Office](https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/services/transport/aviation/ga/getmet.pdf#page=9).
+
+[La imagen de la mascota](../web/mascotas.webp) conserva las nueve ilustraciones aportadas. La primera fila contiene las figuras y la segunda, los detalles separables como gotas, rayos de sol y estrellas. El paraguas acompaña al perro porque pertenece al mismo dibujo. La pausa detiene el movimiento y permite seguir recibiendo cambios de estado. Con movimiento reducido o la pestaña oculta, el perro permanece quieto. Fuera del mapa se actualiza la marca sin dibujar el lienzo.
+
+La tipografía [Fredoka](../web/vendor/fredoka.ttf) se sirve localmente con su [licencia SIL OFL 1.1](../web/vendor/FREDOKA-OFL.txt). El botón de actualización permanece en el encabezado. El aviso «Histórico» identifica el modo REPLAY.
+
 ## Arte y rendimiento
 
 Las nueve imágenes JPEG aportadas se conservaron en su archivo original. Se prepararon recortes con transparencia por escena y se corrigieron zonas de cielo en torres, vegetación y cubiertas. Los nueve [WebP derivados](../web/landscapes/) ocupan 734 710 bytes en total. El nombre identifica el contenido mediante los ocho primeros caracteres de SHA-256. Al reemplazar una imagen debe actualizarse su nombre y la referencia en [landscape.js](../web/landscape.js) para evitar reutilizar la versión en caché.
@@ -39,12 +49,17 @@ Inicia el servidor compilado con `--replay`. Desde otra terminal, con Go, Node, 
 ```sh
 go vet ./...
 go test -count=1 -cover ./...
+node scripts/marca.cjs
 node scripts/paisajes.cjs
 node scripts/interfaz.cjs
 node scripts/estaciones.cjs
 node scripts/regression.cjs
 node scripts/browser.cjs
 ```
+
+La [prueba de la marca](../scripts/marca.cjs) verifica el estado, el icono y la mascota en Chrome a 320, 390 y 1366 px. Simula respuestas, vencimiento del METAR, visibilidad, pausa, reducción de movimiento y recuperación de errores.
+
+### Resultados de la entrega original de paisajes
 
 - Windows x64, Go 1.27.5. Pasaron las 25 pruebas principales de Go y se obtuvo un 76,8 % de cobertura de sentencias. Compilación adicional para Linux amd64.
 - Chrome 159. [Prueba de paisajes](../scripts/paisajes.cjs) con 9 ilustraciones × 8 horas × 10 estados. Contraste de muestras de píxeles, ausencia de efectos por pronóstico, antigüedad, error y proximidad. Navegador configurado en otra zona horaria. Se revisaron además controles y reproducción de radar. Las comprobaciones de diferencias gráficas no equivalen a una validación meteorológica.

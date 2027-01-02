@@ -1,6 +1,6 @@
-# Tiempo Popayán · 0.4.0
+# MeteoPubenza · Clima en Popayán · 0.4.0
 
-Edición local con [paisajes meteorológicos](docs/paisajes.md). Se conserva el contrato predeterminado de la API 0.3.4 y se añade una opción de lectura para la tarjeta de SKPP.
+[La mascota, el estado actual y los paisajes](docs/paisajes.md) usan la observación del aeropuerto SKPP. Se conserva el contrato predeterminado de la API 0.3.4 y se añade una opción de lectura para la tarjeta de SKPP.
 
 Backend en Go, SQLite y cliente HTML, CSS y JavaScript. El ejecutable incluye el frontend, la API, el esquema y las capturas del piloto. No necesitas Node.js, npm, Go ni un servidor adicional para ejecutar los binarios incluidos. Los datos en vivo requieren conexión a Internet.
 
@@ -12,7 +12,7 @@ El [Informe 08 — CI/CD](docs/Informe-08.md) documenta el flujo operativo GitHu
 
 ## Inicio rápido
 
-Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `tiempo-popayan-paisajes`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.
+Extrae el ZIP completo en una carpeta nueva. El directorio raíz es `meteopubenza`. Usa el mismo directorio de trabajo en todas las ejecuciones para localizar la base relativa.
 
 | Modo | Windows x64 | Ubuntu WSL x86-64 | Navegador |
 |---|---|---|---|
@@ -37,7 +37,7 @@ En WSL, si el ZIP perdió el permiso de ejecución, usa `chmod +x bin/tiempo-pop
 
 ### Cambios de la versión 0.3.3
 
-- En modo en vivo el resumen vuelve a consultar la API local cada minuto al regresar al mapa. El intervalo de descarga de cada proveedor se mantiene. El panel de Estaciones y la tabla abierta del pronóstico conservan su contenido mientras los consultas.
+- En modo en vivo se consulta el resumen de la API local cada minuto con la pestaña visible para actualizar la mascota en todas las secciones. El intervalo de descarga de cada proveedor se mantiene. El panel de Estaciones y la tabla abierta del pronóstico conservan su contenido mientras los consultas.
 - Un guion sobre fondo gris indica que falta una lectura utilizable para el marcador. La lluvia de 0 mm conserva su símbolo azul. Una temperatura antigua en el aeropuerto se identifica con un marcador ocre. En Estaciones puedes comprobar cuántos sensores tienen valores y cuáles faltan. El recuento indica disponibilidad, sin garantizar actualidad.
 - Si falla la primera imagen del radar se muestra «Sin imagen». Si falla un cambio de fotograma dentro de la misma secuencia se mantiene la última imagen visible con su hora.
 - El [informe de validación](docs/Informe-033.md) detalla los resultados y cómo repetir las pruebas.

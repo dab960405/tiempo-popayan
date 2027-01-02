@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07665e">
-<title>Tiempo Popayán · Radar y estaciones</title>
-<link rel="icon" href="/logo.svg">
+<meta name="theme-color" content="#314ed2">
+<title>MeteoPubenza · Clima en Popayán</title>
+<link rel="icon" type="image/png" href="/mascota.png">
 <link rel="stylesheet" href="/vendor/leaflet.css">
 <link rel="stylesheet" href="/style.css">
 <script defer src="/vendor/leaflet.js"></script>
@@ -17,14 +17,14 @@
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header>
- <a class="brand" href="#mapa"><img src="/logo.svg" width="38" height="38" alt=""><span>Tiempo <strong>Popayán</strong></span></a>
+ <a class="brand" href="#mapa"><span class="mascot" data-dog="neutro" aria-hidden="true"></span><span>Meteo<strong>Pubenza</strong></span></a>
  <nav aria-label="Navegación principal">
  <a href="#mapa"><i data-icon="map"></i>Mapa</a>
  <a href="#pronostico"><i data-icon="cloud"></i>Pronóstico</a>
  <a href="#estaciones"><i data-icon="pin"></i>Estaciones</a>
  <a href="#fuentes"><i data-icon="layers"></i>Fuentes</a>
  </nav>
- <div class="tools"><div class="connection" role="status"><span id="mode">Conectando</span><small class="coreDate"></small></div><button id="refresh" aria-label="Actualizar datos" title="Actualizar datos"><i data-icon="refresh"></i></button></div>
+ <div class="tools"><button id="refresh" aria-label="Actualizar datos" title="Actualizar datos"><i data-icon="refresh"></i></button></div>
 </header>
 <main id="main" tabindex="-1">
  <div id="notice" role="status"></div>

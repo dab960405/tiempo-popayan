@@ -81,7 +81,7 @@ function forecast(f){
   return '<section class="card model">'+title+body+'</section>'
 }
 function sources(){
-  return '<p class="scope">'+icon('info')+'Las estaciones aportan observaciones puntuales. El pronóstico procede de un modelo. Tiempo Popayán no ofrece alertas meteorológicas.</p>'+data.sources.map(s=>'<section class="card source"><div class="flex"><h2><a href="'+esc(s.url)+'">'+esc(s.name)+' ↗</a></h2>'+badge(s.status)+'</div>'+
+  return '<p class="scope">'+icon('info')+'Las estaciones aportan observaciones puntuales. El pronóstico procede de un modelo. MeteoPubenza no ofrece alertas meteorológicas.</p>'+data.sources.map(s=>'<section class="card source"><div class="flex"><h2><a href="'+esc(s.url)+'">'+esc(s.name)+' ↗</a></h2>'+badge(s.status)+'</div>'+
     '<p class="sub">'+esc(s.note)+'</p><div class="stats">'+stat('Último intento',stamp(s.attemptAt))+stat('Última respuesta válida',stamp(s.lastSuccess))+
     stat('Último lote con datos',stamp(s.lastData))+stat('Próximo intento',stamp(s.nextAttempt))+'</div>'+
     '<details><summary>Detalles de la consulta</summary><p class="note">Intervalo de consulta '+s.intervalMinutes+' min · '+(s.freshMinutes?'Frescura máxima '+s.freshMinutes+' min':'Sin cálculo de antigüedad')+
@@ -127,6 +127,11 @@ function explore(id,key,token){
   return base
 }
 const paths={
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+ moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+ bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',
+ fog:'M3 7h11m3 0h4M2 12h5m3 0h12M3 17h12m3 0h3',
+ partial:'M4 12a5 5 0 0 1 9-4M8 1v2M2 4l1 1M1 9h1m11-5 1-1M8 21a4 4 0 1 1 1-8 5 5 0 0 1 10 1 3.5 3.5 0 0 1 0 7Z',
  gauge:'M3 18a10 10 0 1 1 18 0M12 14l5-6M5 12h1m6-7v2m6 5h1M10 15a2 2 0 1 0 4 0 2 2 0 0 0-4 0',
  rain:'M6 14H5a4 4 0 0 1 0-8 7 7 0 0 1 13 1 3.5 3.5 0 0 1 0 7h-1M7 17l-1 3m6-4-1 5m6-4-1 3',
  trend:'M3 18V5m0 13h18M6 13l4-5 5 3 6-7',
@@ -168,10 +173,11 @@ function trend(hours){
 }
 function summary(){
  const p=data.stations.find(x=>x.id==='SKPP'),f=data.forecast
- const [temp,...rest]=p.sensors
- const t=temp.latest
+ const sensors=p?.sensors||[]
+ const rest=sensors.filter(s=>s.sensorId!=='temp')
+ const t=sensors.find(s=>s.sensorId==='temp')?.latest||{status:'NO_DATA'}
  const airport='<section class="weather" aria-label="Observación del aeropuerto"><div class="eyebrow">'+icon('pin')+' Popayán, Cauca</div>'+
- '<div class="temp">'+val(t.value)+'<sup>°C</sup></div><div class="when">'+badge(t.status)+' <span>'+stamp(t.observedAt)+'</span>'+'</div>'+
+ '<div class="temperature"><div class="temp">'+val(t.value)+'<sup>°C</sup></div><span class="condition" hidden></span></div><div class="when">'+badge(t.status)+' <span>'+stamp(t.observedAt)+'</span>'+'</div>'+
  '<a href="#estaciones/SKPP">Aeropuerto G. León Valencia · SKPP '+icon('chev')+'</a></section>'
  const metrics='<div class="metrics">'+rest.map(x=>{
   const label=esc(x.variable.replace('Punto de rocío','Rocío').replace('Ajuste altimétrico','Altímetro'))
@@ -191,7 +197,7 @@ function summary(){
  }).join('')+'<small>Estas muestras no confirman lluvia actual.</small></section>'
  return '<section class="card climate">'+airport+metrics+'</section>'+preview+rain
 }
-function render(){
+function render(automatic=false){
  let [section,id,key]=location.hash.slice(1).split('/')
  if(section==='resumen'||!['mapa','pronostico','estaciones','fuentes'].includes(section))section='mapa'
  const isMap=section==='mapa'
@@ -219,8 +225,11 @@ function render(){
     const card=panel.querySelector('.climate')
     card.querySelector('.metrics').replaceWith(view.content.querySelector('.metrics'))
     view.content.querySelector('.climate').remove()
-    while(card.nextSibling)card.nextSibling.remove()
-    panel.append(view.content)
+    // Leave forecast and station links intact if one has keyboard focus.
+    if(!automatic||!panel.querySelector('.upcoming :focus,.rainfall :focus')){
+     while(card.nextSibling)card.nextSibling.remove()
+     panel.append(view.content)
+    }
    }else panel.replaceChildren(view.content)
    lastSummary=data
   }
@@ -291,7 +300,7 @@ function radarSources(){
  '<details><summary>Selección automática, horarios y cartografía</summary><p>El modo automático prioriza Munchique si está reciente. Si solo hay secuencias antiguas se muestra la menos antigua con advertencia. La trama identifica símbolos de la imagen que tapan la señal. No indica precipitación. Una imagen de 30 min o más se marca antigua. Cada salto representa el intervalo indicado por el IDEAM. La animación recorre observaciones, sin predecir su evolución. El archivo de radar del 29 dic 2026 es independiente de las estaciones del 28 dic.</p>'+
  '<h2>Cartografía</h2><p>Límite municipal de Popayán, DANE (19001). Callejero © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap y colaboradores</a>, ODbL. <a href="/vendor/LEAFLET-LICENSE.txt">Leaflet</a>. No se han delimitado comunas ni barrios.</p><p>Horas locales de Colombia (UTC−5), salvo las marcas originales de IDEAM. El guion indica ausencia de un valor utilizable. <a href="/openapi.json">Contrato de la API</a>.</p></details></section>'
 }
-async function refresh(){
+async function refresh(automatic=false){
  if($('#refresh').disabled)return
  $('#refresh').disabled=true
  $('#summary').setAttribute('aria-busy','true')
@@ -300,29 +309,24 @@ async function refresh(){
   if(!next.stations?.length||!next.forecast||!next.sources)throw Error()
   data=next
   const issues=data.sources.filter(s=>s.status!=='OK')
-  $('#mode').textContent=data.mode==='REPLAY'?'Histórico · 2026':'Modo en vivo'
-  $('.connection').dataset.mode=data.mode
-  $('.coreDate').textContent=stamp(data.asOf)
-  $('.coreDate').title='Consulta de estaciones y pronóstico · Hora de Colombia'
-  $('#notice').innerHTML=data.mode==='REPLAY'?'':issues.length?'<a href="#fuentes">Consultas pendientes o parciales · '+issues.map(s=>esc(s.id.toUpperCase())).join(', ')+' →</a>':''
+  const history=data.mode==='REPLAY'?'<span>'+icon('time')+' Histórico</span>':''
+  $('#notice').innerHTML=history+(issues.length?'<a href="#fuentes">Consultas pendientes o parciales · '+issues.map(s=>esc(s.id.toUpperCase())).join(', ')+' →</a>':'')
  }catch{
   data=lastSummary=null
-  $('.coreDate').textContent=''
-  $('.connection').dataset.mode='error'
-  $('#mode').textContent='Sin resumen'
   $('#notice').textContent='No se pudieron consultar las estaciones y el pronóstico. Pulsa Actualizar para reintentar.'
   $('#summary').innerHTML='<p class="card">Estaciones y pronóstico no disponibles. El radar se consulta por separado.</p>'
  }finally{$('#refresh').disabled=false;$('#summary').removeAttribute('aria-busy')}
- render()
+ // Update the header without replacing the table or moving keyboard focus.
+ if(automatic&&data&&!$('#page').hidden&&$('#page').querySelector('#sensor,.model details[open],.chart:focus')){
+  window.dispatchEvent(new CustomEvent('weather',{detail:{data,isMap:false}}))
+  return
+ }
+ render(automatic)
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);if(!$('#page').hidden)$('#main').focus({preventScroll:true})})
 $('#refresh').onclick=()=>{refresh();window.dispatchEvent(new Event('radarupdate'))}
 refresh()
-// Keep visible controls stable while reading a series or an expanded table.
-// The previous page stays in the DOM when the user returns to the map.
 setInterval(()=>{
- if(document.hidden||data?.mode==='REPLAY')return
- if(!$('#page').hidden&&$('#page').querySelector('#sensor,.model details[open],.chart:focus'))return
- if(!$('#summary').contains(document.activeElement))refresh()
+ if(!document.hidden&&data?.mode!=='REPLAY')refresh(true)
 },60000)
 setTimeout(()=>{if(data?.sources.some(x=>x.status==='NOT_CHECKED'))refresh()},5000)
